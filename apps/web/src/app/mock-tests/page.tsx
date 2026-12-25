@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+
 import { ROUTES, SITE } from '@stc/constants';
 import type { PracticeExamDto } from '@stc/types';
 import { Section, Wrap } from '@stc/ui';
@@ -8,6 +9,7 @@ import { ArrowRightIcon } from '@/components/icons';
 import { PageHero } from '@/components/page-hero';
 import { ScorePlanner } from '@/components/score-planner';
 import { listPractice } from '@/lib/api';
+import { practiceExamples } from '@/lib/practice-examples';
 import { JsonLd, breadcrumbSchema } from '@/lib/seo/json-ld';
 import { buildMetadata } from '@/lib/seo/metadata';
 
@@ -104,7 +106,13 @@ export default async function MockTestsPage() {
             </ul>
           </Section>
         ))}
-      <ScorePlanner />
+        <Section title="Three short drills before a full paper">
+          <p>Try the original question, then change one assumption in the follow-up exercise. Explain your reasoning before revealing the answer.</p>
+          <ul className="my-4 list-disc pl-5">
+            {practiceExamples.map(item => <li key={item.id}><Link className="underline" href={item.path}>{item.title}</Link></li>)}
+          </ul>
+        </Section>
+        <ScorePlanner />
       </Wrap>
     </>
   );

@@ -13,6 +13,7 @@ import { PageHero } from '@/components/page-hero';
 import { QuestionPractice, type PracticeOption } from '@/components/question-practice';
 import { ApiError, getExamChapter, getQuestion , SNAPSHOT_KEYS } from '@/lib/api';
 import { examDisplayName } from '@/lib/exam-name';
+import { practiceExamples } from '@/lib/practice-examples';
 import { questionHeadline } from '@/lib/question-headline';
 import { renderRich, renderRichInline } from '@/lib/rich-text';
 import { JsonLd, breadcrumbSchema } from '@/lib/seo/json-ld';
@@ -133,6 +134,7 @@ export default async function QuestionPage({ params }: { params: Promise<Params>
   const { answer, chapter, paper } = question;
   const provenance = PROVENANCE[answer.provenance];
   const exam = examYear(question);
+  const drill = practiceExamples.find(item => item.id === question.publicId);
   const siblings = await chapterSiblings(question);
 
   const options: PracticeOption[] = question.options.map((option) => ({
@@ -236,6 +238,16 @@ export default async function QuestionPage({ params }: { params: Promise<Params>
           </nav>
         </div>
 
+        {drill && (
+          <Section title={drill.title}>
+            <p>Extra practice · {drill.prompt}</p>
+            <details className="my-4">
+              <summary className="cursor-pointer underline">Check your reasoning</summary>
+              <p className="mt-3">{drill.explanation}</p>
+            </details>
+            <Link href="/mock-tests" className="underline">Try another drill or take the timed paper</Link>
+          </Section>
+        )}
         {siblings.length > 0 && chapter ? (
           <Section
             title={`More ${chapter.name} questions`}
