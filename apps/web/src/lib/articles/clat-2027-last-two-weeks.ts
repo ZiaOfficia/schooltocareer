@@ -8,12 +8,12 @@ import type { Article } from './types';
 export const clatArticle: Article = {
   slug: 'clat-2027-final-two-weeks-strategy',
   category: 'entrance-exams',
-  title: 'CLAT 2027 on 6 December: A Plan for the Final Two Weeks',
-  h1: 'CLAT 2027 is on 6 December: a plan for the final two weeks',
+  title: 'CLAT 2027 Archive: A Two-Week Practice Plan',
+  h1: 'CLAT 2027 archive: how to structure two weeks of practice',
   description:
     '120 passage-based questions in two hours, with −0.25 for a wrong answer. Section shares, when guessing pays, and a day-by-day plan for the last fortnight before CLAT 2027.',
   publishedAt: '2026-11-22',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-25',
   image: {
     id: 'photo-1589829545856-d10d557cf95f',
     alt: 'A statue of Lady Justice holding the scales and a sword',
@@ -28,7 +28,7 @@ export const clatArticle: Article = {
   blocks: [
     {
       kind: 'p',
-      text: 'CLAT 2027 will be held on **Sunday 6 December 2026, from 2:00 to 4:00 p.m.** With about two weeks to go, new content matters less than how you handle the paper itself: reading speed, choosing which questions to answer, and not losing marks to careless guesses. This article sets out what the Consortium of National Law Universities says about the paper and turns it into a plan for the final fortnight.',
+      text: '**Archived plan.** The dates below refer to the 6 December 2026 sitting. For a future attempt, check the current Consortium notice and count backwards from your own exam date. In the last two weeks, new content matters less than how you handle the paper itself: reading speed, choosing which questions to answer, and not losing marks to careless guesses. This article sets out what the Consortium of National Law Universities says about the paper and turns it into a plan for the final fortnight.',
     },
     {
       kind: 'p',
@@ -122,7 +122,7 @@ export const clatArticle: Article = {
   ],
   faqs: [
     {
-      question: 'When is CLAT 2027?',
+      question: 'Which sitting does this schedule cover?',
       answer: 'Sunday 6 December 2026, from 2:00 p.m. to 4:00 p.m.',
     },
     {

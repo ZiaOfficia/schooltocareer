@@ -6,6 +6,7 @@ import { Section, Wrap } from '@stc/ui';
 
 import { ArrowRightIcon } from '@/components/icons';
 import { PageHero } from '@/components/page-hero';
+import { ScorePlanner } from '@/components/score-planner';
 import { listPractice } from '@/lib/api';
 import { JsonLd, breadcrumbSchema } from '@/lib/seo/json-ld';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -103,6 +104,7 @@ export default async function MockTestsPage() {
             </ul>
           </Section>
         ))}
+      <ScorePlanner />
       </Wrap>
     </>
   );

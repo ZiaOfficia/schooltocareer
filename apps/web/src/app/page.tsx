@@ -65,7 +65,7 @@ const QUICK_PICKS: ReadonlyArray<{ label: string; href: string }> = [
   { label: 'CBSE Class 12', href: ROUTES.boardPrep('cbse-class-12') },
   { label: 'UP Board Class 12', href: ROUTES.boardPrep('up-board-class-12') },
   { label: 'JEE Advanced', href: ROUTES.examPattern('jee-advanced') },
-  { label: 'CLAT 2027', href: ROUTES.examPattern('clat') },
+  { label: 'JEE score planner', href: ROUTES.mockTests() + '#score-planner' },
   { label: 'NDA', href: ROUTES.examPattern('nda') },
 ];
 
@@ -183,7 +183,7 @@ export default async function HomePage() {
     .find((t) => t.latest !== undefined);
 
   const guides = BOARD_PREP.order.map((slug) => BOARD_PREP.guides[slug]);
-  const latest = LIVE.blog ? ARTICLES.slice(0, 3) : [];
+  const latest = LIVE.blog ? ARTICLES.filter(article => !article.slug.startsWith('clat-2027-final-')).slice(0, 3) : [];
   const resources = RESOURCES.filter((item) => item.live);
 
   return (
